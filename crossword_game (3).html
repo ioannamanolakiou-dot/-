@@ -1,0 +1,1489 @@
+<html lang="el"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkMTFlZDM5MmY5YzMwZjkyMGE1OGIzYmQ1NGUyZTI3MjIxZTkwMjQiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMjEzOTIxMDI3OTY3MjA4MTIzMSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzZkN2ZlODNlM2Y2ZTQyYmFfY3Jvc3N3b3JkX2NvbXBhY3QuaHRtbC04MzkifSwiZXhwIjoxNzY3ODM3Mjg0LCJpYXQiOjE3Njc4MzM2ODQsImFsZyI6IlJTMjU2In0.IzmZKyXwiITzZD3zgvseEQCtbv38NoxOvlDNoXN5XiTHTeVDtqkGIKNj0u_mVkz3zPd1qcommR05Fir12xDtD-7_KSuH56NGSiZ416vCQ-9BwdVhhnQEVrsnn6CeW0KvYIRhqZlpXj9lhD7ufNyU_VMcMcnE5CWMb6aU0o0cxDPsG63sawljH9lZuCDpiG_cNXgedDflCR0brEOeqj9zjthBPLmXmporSfrR7_xVwuond2-LPcCwNxegCfs3hQBm6ux9cYJhultl-7XY2mJAbTosDQvJvvVHRa8YsgFdJ5iH-zMyKaP2gZKa0oXLLlCnBjlaTPdbN-dlsE2s4SQppw","c_6d7fe83e3f6e42ba_crossword_compact.html-839")</script><script>'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-2.5-flash-preview-09-2025","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Σταυρόλεξο Α' Δημοτικού: Big UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background-color: #fefce8;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Grid Styling */
+        .grid-cell {
+            width: 38px;
+            height: 38px;
+            text-transform: uppercase;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: 2px solid #60a5fa;
+            border-radius: 8px;
+            background-color: white;
+            transition: all 0.1s;
+            caret-color: transparent;
+            cursor: pointer;
+            color: #1e3a8a;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-cell:focus {
+            outline: none;
+            border-color: #2563eb;
+            z-index: 30;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+            transform: scale(1.15);
+        }
+
+        .grid-cell.word-active {
+            background-color: #fef08a !important;
+            border-color: #fbbf24;
+        }
+
+        .grid-cell.error {
+            background-color: #fecaca !important;
+            border-color: #dc2626 !important;
+            color: #991b1b !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .grid-cell.correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #14532d !important;
+        }
+
+        .grid-cell.blocked {
+            background-color: transparent;
+            border: none;
+            pointer-events: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .cell-number {
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            font-size: 0.7rem;
+            color: #1d4ed8;
+            pointer-events: none;
+            z-index: 20;
+            font-weight: 900;
+            line-height: 1;
+            text-shadow: 0px 0px 1px white;
+        }
+
+        /* CLUE BOX STYLING - BIGGER */
+        .clue-box {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            cursor: pointer;
+            border-left: 6px solid transparent;
+            padding: 0.75rem; /* Bigger padding */
+        }
+        .clue-box:hover { background-color: #eff6ff; }
+        .clue-box.active-clue { 
+            border-left: 6px solid #f97316; 
+            background-color: #fff7ed; 
+            transform: translateX(4px);
+        }
+        
+        /* Gray line style for filled words */
+        .clue-box.clue-filled {
+            background-color: #f3f4f6 !important;
+            border-left: 6px solid #9ca3af;
+            opacity: 0.8;
+        }
+        .clue-box.clue-filled .clue-text {
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+            color: #6b7280;
+        }
+
+        /* Done style */
+        .clue-box.clue-done {
+            background-color: #f0fdf4 !important;
+            border-left: 6px solid #22c55e;
+            opacity: 1;
+        }
+        .clue-box.clue-done .clue-text {
+            text-decoration: none;
+            color: #15803d !important;
+            font-weight: bold;
+        }
+
+        .heart { font-size: 1.5rem; transition: transform 0.3s; display: inline-block; }
+        .heart.lost { filter: grayscale(100%); opacity: 0.3; transform: scale(0.8); }
+        .heart.pulse { animation: heartbeat 0.5s ease-in-out; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
+
+        #zoom-container {
+            transform-origin: center center;
+            transition: transform 0.2s ease-out;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-0{left:0px}.left-4{left:1rem}.right-0{right:0px}.top-0{top:0px}.top-4{top:1rem}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-4{margin-left:1rem;margin-right:1rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.flex{display:flex}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-auto{height:auto}.h-full{height:100%}.h-screen{height:100vh}.h-8{height:2rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-80{width:20rem}.w-full{width:100%}.w-8{width:2rem}.max-w-3xl{max-width:48rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-blue-800{--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-green-700{--tw-border-opacity:1;border-color:rgb(21 128 61 / var(--tw-border-opacity, 1))}.border-purple-100{--tw-border-opacity:1;border-color:rgb(243 232 255 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-yellow-200{--tw-border-opacity:1;border-color:rgb(254 240 138 / var(--tw-border-opacity, 1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21 / var(--tw-border-opacity, 1))}.border-yellow-600{--tw-border-opacity:1;border-color:rgb(202 138 4 / var(--tw-border-opacity, 1))}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-700{--tw-text-opacity:1;color:rgb(161 98 7 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.text-yellow-900{--tw-text-opacity:1;color:rgb(113 63 18 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.15\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,0.15);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-blue-200:hover{--tw-bg-opacity:1;background-color:rgb(191 219 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-300:hover{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.hover\:bg-green-600:hover{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.hover\:bg-yellow-200:hover{--tw-bg-opacity:1;background-color:rgb(254 240 138 / var(--tw-bg-opacity, 1))}.hover\:bg-yellow-500:hover{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:flex-row{flex-direction:row}}@media (min-width: 768px){.md\:p-10{padding:2.5rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:w-96{width:24rem}}</style></head>
+<body class="bg-blue-50 h-screen flex flex-col overflow-hidden">
+
+    <!-- HEADER - BIGGER BUTTONS -->
+    <header class="bg-white shadow-md p-3 flex justify-between items-center z-10 shrink-0 h-auto border-b border-blue-100">
+        <div class="flex items-center gap-4">
+            <h1 class="text-2xl md:text-3xl font-black text-blue-600 hidden lg:block tracking-tight">🎓 Σταυρόλεξο</h1>
+            
+            <!-- Score & Hearts -->
+            <div class="flex gap-3">
+                <div class="bg-blue-100 px-4 py-2 rounded-2xl flex items-center gap-2 shadow-inner border border-blue-200">
+                    <span class="text-sm font-bold text-blue-800 uppercase hidden sm:inline">Βαθμός:</span>
+                    <span id="score-grade" class="text-2xl font-black text-blue-700 leading-none">--</span>
+                    <span class="text-sm text-blue-600 font-bold">/10</span>
+                </div>
+
+                <div class="bg-red-50 px-3 py-1 rounded-2xl flex items-center gap-1 border border-red-200 shadow-inner">
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-3">
+             <button onclick="getHint()" id="hint-btn" class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-2 px-4 rounded-xl text-base shadow-lg flex items-center gap-2 transition transform active:scale-95 border-b-4 border-yellow-600">
+                <span class="text-xl">💡</span> <span class="hidden sm:inline">Βοήθεια</span>
+            </button>
+            <button onclick="downloadGame()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-xl text-base shadow-lg flex items-center gap-2 transition transform active:scale-95 border-b-4 border-green-700">
+                <span class="text-xl">💾</span> <span class="hidden sm:inline">Save</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex overflow-hidden relative">
+        
+        <!-- LEFT: GRID AREA -->
+        <div class="flex-1 bg-blue-50/50 relative overflow-hidden flex flex-col" id="grid-wrapper-parent">
+            
+            <!-- Zoom Controls -->
+            <div class="absolute top-4 left-4 z-20 flex flex-col gap-2 bg-white/90 p-2 rounded-xl shadow-lg border border-gray-200 backdrop-blur-sm">
+                <button onclick="adjustZoom(0.1)" class="w-10 h-10 flex items-center justify-center bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg font-bold text-2xl shadow-sm transition">+</button>
+                <button onclick="resetZoom()" class="w-10 h-10 flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-bold text-xs shadow-sm transition">Fit</button>
+                <button onclick="adjustZoom(-0.1)" class="w-10 h-10 flex items-center justify-center bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg font-bold text-2xl shadow-sm transition">-</button>
+            </div>
+
+            <!-- Grid Container -->
+            <div class="flex-1 flex items-center justify-center overflow-hidden w-full h-full p-4">
+                <div id="zoom-container" class="shadow-2xl bg-white p-3 rounded-2xl border-4 border-blue-300" style="transform: scale(1);">
+                    <div id="crossword-container" class="relative select-none" style="display: grid; grid-template-columns: repeat(19, auto); grid-template-rows: repeat(17, auto); gap: 2px;"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">1</span><input class="grid-cell" maxlength="1" data-answer="Λ" data-row="3" data-col="5" data-words="[0]"></div><input class="grid-cell" maxlength="1" data-answer="Υ" data-row="3" data-col="6" data-words="[0]"><div class="relative w-full h-full"><span class="cell-number">2</span><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="3" data-col="7" data-words="[0,1]"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="3" data-col="8" data-words="[0]"><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="3" data-col="9" data-words="[0]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">3</span><input class="grid-cell" maxlength="1" data-answer="Ι" data-row="3" data-col="14" data-words="[2]"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">4</span><input class="grid-cell" maxlength="1" data-answer="Π" data-row="4" data-col="4" data-words="[3]"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="4" data-col="7" data-words="[1]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">5</span><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="4" data-col="11" data-words="[4]"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Π" data-row="4" data-col="14" data-words="[2]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="5" data-col="4" data-words="[3]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="5" data-col="7" data-words="[1]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Τ" data-row="5" data-col="11" data-words="[4]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Π" data-row="5" data-col="14" data-words="[2]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Τ" data-row="6" data-col="4" data-words="[3]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="6" data-col="7" data-words="[1]"><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">6</span><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="6" data-col="9" data-words="[5]"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ε" data-row="6" data-col="11" data-words="[4]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="6" data-col="14" data-words="[2]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">7</span><input class="grid-cell" maxlength="1" data-answer="Θ" data-row="7" data-col="1" data-words="[6]"></div><input class="grid-cell" maxlength="1" data-answer="Η" data-row="7" data-col="2" data-words="[6]"><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="7" data-col="3" data-words="[6]"><input class="grid-cell" maxlength="1" data-answer="Η" data-row="7" data-col="4" data-words="[3,6]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ι" data-row="7" data-col="7" data-words="[1]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Η" data-row="7" data-col="9" data-words="[5]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="7" data-col="11" data-words="[4]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Τ" data-row="7" data-col="14" data-words="[2]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="8" data-col="4" data-words="[3]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ν" data-row="8" data-col="7" data-words="[1]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Λ" data-row="8" data-col="9" data-words="[5]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="8" data-col="11" data-words="[4]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Η" data-row="8" data-col="14" data-words="[2]"><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">8</span><input class="grid-cell" maxlength="1" data-answer="Α" data-row="8" data-col="16" data-words="[7]"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">9</span><input class="grid-cell" maxlength="1" data-answer="Χ" data-row="9" data-col="1" data-words="[8]"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">10</span><input class="grid-cell" maxlength="1" data-answer="Ι" data-row="9" data-col="4" data-words="[3,9]"></div><div class="relative w-full h-full"><span class="cell-number">11</span><input class="grid-cell" maxlength="1" data-answer="Π" data-row="9" data-col="5" data-words="[9,10]"></div><input class="grid-cell" maxlength="1" data-answer="Π" data-row="9" data-col="6" data-words="[9]"><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="9" data-col="7" data-words="[1,9]"><div class="relative w-full h-full"><span class="cell-number">12</span><input class="grid-cell" maxlength="1" data-answer="Π" data-row="9" data-col="8" data-words="[9,11]"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="9" data-col="9" data-words="[5,9]"><div class="relative w-full h-full"><span class="cell-number">13</span><input class="grid-cell" maxlength="1" data-answer="Τ" data-row="9" data-col="10" data-words="[9,12]"></div><input class="grid-cell" maxlength="1" data-answer="Α" data-row="9" data-col="11" data-words="[4,9]"><div class="relative w-full h-full"><span class="cell-number">14</span><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="9" data-col="12" data-words="[9,13]"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="9" data-col="13" data-words="[9]"><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="9" data-col="14" data-words="[2,9]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="9" data-col="16" data-words="[7]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">15</span><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="10" data-col="0" data-words="[14]"></div><input class="grid-cell" maxlength="1" data-answer="Υ" data-row="10" data-col="1" data-words="[8,14]"><input class="grid-cell" maxlength="1" data-answer="Γ" data-row="10" data-col="2" data-words="[14]"><input class="grid-cell" maxlength="1" data-answer="Α" data-row="10" data-col="3" data-words="[14]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="10" data-col="5" data-words="[10]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Α" data-row="10" data-col="8" data-words="[11]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Η" data-row="10" data-col="10" data-words="[12]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Α" data-row="10" data-col="12" data-words="[13]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="10" data-col="16" data-words="[7]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Μ" data-row="11" data-col="1" data-words="[8]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="11" data-col="5" data-words="[10]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="11" data-col="8" data-words="[11]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Λ" data-row="11" data-col="10" data-words="[12]"><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">16</span><input class="grid-cell" maxlength="1" data-answer="Θ" data-row="11" data-col="12" data-words="[13,15]"></div><input class="grid-cell" maxlength="1" data-answer="Α" data-row="11" data-col="13" data-words="[15]"><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="11" data-col="14" data-words="[15]"><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="11" data-col="15" data-words="[15]"><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="11" data-col="16" data-words="[7,15]"><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="11" data-col="17" data-words="[15]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="12" data-col="1" data-words="[8]"><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">17</span><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="12" data-col="3" data-words="[16]"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Τ" data-row="12" data-col="5" data-words="[10]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Α" data-row="12" data-col="8" data-words="[11]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ε" data-row="12" data-col="10" data-words="[12]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Η" data-row="12" data-col="12" data-words="[13]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="12" data-col="16" data-words="[7]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">18</span><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="13" data-col="1" data-words="[8,17]"></div><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="13" data-col="2" data-words="[17]"><input class="grid-cell" maxlength="1" data-answer="Υ" data-row="13" data-col="3" data-words="[16,17]"><input class="grid-cell" maxlength="1" data-answer="Λ" data-row="13" data-col="4" data-words="[17]"><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="13" data-col="5" data-words="[10,17]"><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="13" data-col="6" data-words="[17]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Θ" data-row="13" data-col="8" data-words="[11]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="13" data-col="10" data-words="[12]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Τ" data-row="13" data-col="12" data-words="[13]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ζ" data-row="14" data-col="3" data-words="[16]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="14" data-col="5" data-words="[10]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Υ" data-row="14" data-col="8" data-words="[11]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="14" data-col="10" data-words="[12]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Η" data-row="14" data-col="12" data-words="[13]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ι" data-row="15" data-col="3" data-words="[16]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Α" data-row="15" data-col="5" data-words="[10]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="15" data-col="8" data-words="[11]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Α" data-row="15" data-col="10" data-words="[12]"><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">19</span><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="15" data-col="12" data-words="[13,18]"></div><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="15" data-col="13" data-words="[18]"><input class="grid-cell" maxlength="1" data-answer="Η" data-row="15" data-col="14" data-words="[18]"><input class="grid-cell" maxlength="1" data-answer="Ν" data-row="15" data-col="15" data-words="[18]"><input class="grid-cell" maxlength="1" data-answer="Η" data-row="15" data-col="16" data-words="[18]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Λ" data-row="16" data-col="5" data-words="[10]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="16" data-col="8" data-words="[11]"><div class="grid-cell blocked"></div><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="16" data-col="10" data-words="[12]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">20</span><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="17" data-col="0" data-words="[19]"></div><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="17" data-col="1" data-words="[19]"><input class="grid-cell" maxlength="1" data-answer="Ρ" data-row="17" data-col="2" data-words="[19]"><input class="grid-cell" maxlength="1" data-answer="Α" data-row="17" data-col="3" data-words="[19]"><input class="grid-cell" maxlength="1" data-answer="Κ" data-row="17" data-col="4" data-words="[19]"><input class="grid-cell" maxlength="1" data-answer="Ι" data-row="17" data-col="5" data-words="[10,19]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="relative w-full h-full"><span class="cell-number">21</span><input class="grid-cell" maxlength="1" data-answer="Η" data-row="17" data-col="10" data-words="[12,20]"></div><input class="grid-cell" maxlength="1" data-answer="Λ" data-row="17" data-col="11" data-words="[20]"><input class="grid-cell" maxlength="1" data-answer="Ι" data-row="17" data-col="12" data-words="[20]"><input class="grid-cell" maxlength="1" data-answer="Ο" data-row="17" data-col="13" data-words="[20]"><input class="grid-cell" maxlength="1" data-answer="Σ" data-row="17" data-col="14" data-words="[20]"><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div><div class="grid-cell blocked"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR (WIDER & BIGGER TEXT) -->
+        <div class="w-80 lg:w-96 bg-white border-l-4 border-blue-100 flex flex-col shrink-0 z-10 shadow-2xl h-full">
+            
+            <!-- Big Check Button -->
+            <div class="p-4 border-b border-gray-100 bg-gray-50">
+                <button onclick="checkAnswers()" id="check-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 px-6 rounded-2xl shadow-lg transition active:scale-95 text-xl flex justify-center items-center gap-3 border-b-4 border-blue-800">
+                    ✅ ΕΛΕΓΧΟΣ
+                </button>
+            </div>
+
+            <!-- Clues List -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar bg-white">
+                <div>
+                    <h3 class="font-black text-blue-800 text-lg mb-3 sticky top-0 bg-white/95 backdrop-blur z-10 py-2 border-b-2 border-blue-100 flex items-center gap-2">
+                        ➡️ Οριζόντια
+                    </h3>
+                    <div id="clues-across" class="space-y-3"><div id="clue-1" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">1</div>
+                <div class="text-2xl clue-text flex-1">🐺</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-7" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">7</div>
+                <div class="text-2xl clue-text flex-1">👝</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-10" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">10</div>
+                <div class="text-2xl clue-text flex-1">🦛</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-15" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">15</div>
+                <div class="text-2xl clue-text flex-1">🪰</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-16" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">16</div>
+                <div class="text-2xl clue-text flex-1">💪</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-18" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">18</div>
+                <div class="text-2xl clue-text flex-1">🐕</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-19" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">19</div>
+                <div class="text-2xl clue-text flex-1">⛺</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-20" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">20</div>
+                <div class="text-2xl clue-text flex-1">🐦‍⬛</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-21" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">21</div>
+                <div class="text-2xl clue-text flex-1">☀️</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div></div>
+                </div>
+                <div>
+                    <h3 class="font-black text-purple-800 text-lg mb-3 sticky top-0 bg-white/95 backdrop-blur z-10 py-2 border-b-2 border-purple-100 flex items-center gap-2">
+                        ⬇️ Κάθετα
+                    </h3>
+                    <div id="clues-down" class="space-y-3"><div id="clue-2" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">2</div>
+                <div class="text-2xl clue-text flex-1">🔴</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-3" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">3</div>
+                <div class="text-2xl clue-text flex-1">💂‍♂️🛡️</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-4" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">4</div>
+                <div class="text-2xl clue-text flex-1">🥛</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-5" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">5</div>
+                <div class="text-2xl clue-text flex-1">👑</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-6" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">6</div>
+                <div class="text-2xl clue-text flex-1">🍎</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-8" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">8</div>
+                <div class="text-2xl clue-text flex-1">🏖️</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-9" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">9</div>
+                <div class="text-2xl clue-text flex-1">🧃</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-11" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">11</div>
+                <div class="text-2xl clue-text flex-1">🍊</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-12" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">12</div>
+                <div class="text-2xl clue-text flex-1">🪟</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-13" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">13</div>
+                <div class="text-2xl clue-text flex-1">📺</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-14" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">14</div>
+                <div class="text-2xl clue-text flex-1">🎒👦</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div><div id="clue-17" class="clue-box flex items-center gap-3 border border-gray-100 mb-2">
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">17</div>
+                <div class="text-2xl clue-text flex-1">🍚</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            </div></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-3 border-t border-gray-100 bg-gray-50">
+                <button onclick="location.reload()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-600 font-bold py-3 rounded-xl text-sm transition">
+                    🔄 Νέο Παιχνίδι
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIXED BOTTOM HINT BAR -->
+    <div id="hint-bar" class="fixed bottom-0 left-0 right-0 bg-yellow-50 border-t-4 border-yellow-400 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] z-50 hidden flex flex-col sm:flex-row items-center justify-center gap-4 transition-transform duration-300 transform translate-y-0">
+        <div class="flex items-center gap-4 max-w-3xl w-full bg-white p-3 rounded-2xl border border-yellow-200 shadow-sm">
+            <div class="bg-yellow-400 text-yellow-900 rounded-full w-12 h-12 flex items-center justify-center font-black text-2xl shrink-0 border-4 border-yellow-200">?</div>
+            <div class="flex-1">
+                <div class="text-xs font-bold text-yellow-700 uppercase tracking-widest mb-1">Βοηθεια:</div>
+                <div id="hint-text" class="text-xl font-bold text-gray-800 leading-tight">...</div>
+            </div>
+            <button onclick="closeHint()" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-800 font-bold py-3 px-6 rounded-xl text-base shrink-0 transition">
+                Εντάξει!
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="game-over-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden backdrop-blur-sm">
+        <div class="bg-white p-8 md:p-10 rounded-[2rem] shadow-2xl text-center max-w-md w-full mx-4 animate-bounce-short border-4 border-blue-100">
+            <div class="text-6xl mb-4" id="modal-icon">🎉</div>
+            <h2 class="text-4xl font-black text-gray-800 mb-2" id="modal-title"></h2>
+            <p class="text-xl text-gray-600 mb-6" id="modal-msg"></p>
+            <div class="bg-blue-50 rounded-2xl p-4 mb-6 border border-blue-100">
+                <div class="text-blue-500 text-sm uppercase font-bold tracking-widest">Τελικος Βαθμος</div>
+                <div class="text-5xl font-black text-blue-600 mt-1" id="modal-score"></div>
+            </div>
+            <div class="flex flex-col gap-3">
+                <button onclick="document.getElementById('game-over-modal').classList.add('hidden')" class="bg-gray-200 text-gray-700 py-3 rounded-xl font-bold hover:bg-gray-300 text-lg">Κλείσιμο</button>
+                <button onclick="location.reload()" class="bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 shadow-lg text-xl border-b-4 border-blue-800 active:scale-95 transition">Παίξε Ξανά</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const apiKey = ""; 
+    
+    // Word List
+    let currentWordsData = [
+        { word: "ΙΠΠΟΤΗΣ", clue: "💂‍♂️🛡️", desc: "Φοράει σιδερένια στολή και κρατάει σπαθί." },
+        { word: "ΙΠΠΟΠΟΤΑΜΟΣ", clue: "🦛", desc: "Μεγάλο ζώο που ζει στο ποτάμι με τεράστιο στόμα." },
+        { word: "ΑΜΜΟΣ", clue: "🏖️", desc: "Τη βρίσκουμε στην παραλία και παίζουμε με κουβαδάκια." },
+        { word: "ΜΑΘΗΤΗΣ", clue: "🎒👦", desc: "Πηγαίνει στο σχολείο για να μάθει γράμματα." },
+        { word: "ΤΗΛΕΟΡΑΣΗ", clue: "📺", desc: "Έχει οθόνη και βλέπουμε παιδικά." },
+        { word: "ΘΗΚΗ", clue: "👝", desc: "Μέσα βάζουμε τα μολύβια ή τα γυαλιά μας." },
+        { word: "ΗΛΙΟΣ", clue: "☀️", desc: "Λάμπει στον ουρανό την ημέρα και μας ζεσταίνει." },
+        { word: "ΘΑΡΡΟΣ", clue: "💪", desc: "Όταν δεν φοβάσαι τίποτα, έχεις..." },
+        { word: "ΚΟΚΚΙΝΟ", clue: "🔴", desc: "Το χρώμα που έχει η φράουλα και η ντομάτα." },
+        { word: "ΚΟΡΑΚΙ", clue: "🐦‍⬛", desc: "Μαύρο πουλί που κάνει 'κρα κρα'." },
+        { word: "ΣΚΗΝΗ", clue: "⛺", desc: "Κοιμόμαστε μέσα σε αυτήν στην κατασκήνωση." },
+        { word: "ΣΤΕΜΜΑ", clue: "👑", desc: "Το φοράει ο βασιλιάς στο κεφάλι του." },
+        { word: "ΠΟΤΗΡΙ", clue: "🥛", desc: "Πίνουμε νερό ή γάλα με αυτό." },
+        { word: "ΜΥΓΑ", clue: "🪰", desc: "Μικρό έντομο που πετάει και κάνει ζουζούνισμα." },
+        { word: "ΠΑΡΑΘΥΡΟ", clue: "🪟", desc: "Το ανοίγουμε για να μπει αέρας στο σπίτι." },
+        { word: "ΡΥΖΙ", clue: "🍚", desc: "Είναι άσπρο, μικρό και το τρώμε με το φαγητό." },
+        { word: "ΛΥΚΟΣ", clue: "🐺", desc: "Ζώο του δάσους, μοιάζει με σκύλο αλλά είναι άγριο." },
+        { word: "ΣΚΥΛΟΣ", clue: "🐕", desc: "Ο καλύτερος φίλος του ανθρώπου, γαβγίζει." },
+        { word: "ΧΥΜΟΣ", clue: "🧃", desc: "Τον πίνουμε και φτιάχνεται από φρούτα." },
+        { word: "ΜΗΛΟ", clue: "🍎", desc: "Φρούτο που το τρώει και η Χιονάτη." },
+        { word: "ΠΟΡΤΟΚΑΛΙ", clue: "🍊", desc: "Φρούτο στρογγυλό και πορτοκαλί που κάνουμε χυμό." }
+    ];
+
+    const GRID_SIZE = 19; 
+    let grid = [];
+    let placedWords = [];
+    let selectedWordIndex = null; 
+    let attemptsLeft = 3;
+    let isGameOver = false;
+    let wordHintStatus = {}; 
+    let currentScale = 1;
+
+    function initGrid() {
+        grid = Array(GRID_SIZE).fill(null).map(() => Array(GRID_SIZE).fill(null));
+    }
+
+    function canPlaceWord(word, row, col, direction) {
+        if (direction === 'horizontal') {
+            if (col + word.length > GRID_SIZE) return false;
+            if (col > 0 && grid[row][col - 1] !== null) return false;
+            if (col + word.length < GRID_SIZE && grid[row][col + word.length] !== null) return false;
+            for (let i = 0; i < word.length; i++) {
+                const cell = grid[row][col + i];
+                if (cell !== null && cell !== word[i]) return false;
+                if (cell === null) {
+                    if (row > 0 && grid[row - 1][col + i] !== null) return false;
+                    if (row < GRID_SIZE - 1 && grid[row + 1][col + i] !== null) return false;
+                }
+            }
+        } else {
+            if (row + word.length > GRID_SIZE) return false;
+            if (row > 0 && grid[row - 1][col] !== null) return false;
+            if (row + word.length < GRID_SIZE && grid[row + word.length][col] !== null) return false;
+            for (let i = 0; i < word.length; i++) {
+                const cell = grid[row + i][col];
+                if (cell !== null && cell !== word[i]) return false;
+                if (cell === null) {
+                    if (col > 0 && grid[row + i][col - 1] !== null) return false;
+                    if (col < GRID_SIZE - 1 && grid[row + i][col + 1] !== null) return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    function placeWordLogic(wordObj, row, col, direction) {
+        const { word } = wordObj;
+        for (let i = 0; i < word.length; i++) {
+            if (direction === 'horizontal') grid[row][col + i] = word[i];
+            else grid[row + i][col] = word[i];
+        }
+        placedWords.push({ ...wordObj, row, col, direction, number: 0 }); 
+    }
+
+    function generateCrossword() {
+        initGrid();
+        placedWords = [];
+        let wordsToPlace = [...currentWordsData].sort((a, b) => b.word.length - a.word.length);
+        const firstWord = wordsToPlace[0];
+        if(!firstWord) return;
+        const midRow = Math.floor(GRID_SIZE / 2);
+        const midCol = Math.floor((GRID_SIZE - firstWord.word.length) / 2);
+        placeWordLogic(firstWord, midRow, midCol, 'horizontal');
+        wordsToPlace.shift();
+
+        for (let w = 0; w < wordsToPlace.length; w++) {
+            const currentWordObj = wordsToPlace[w];
+            const currentWord = currentWordObj.word;
+            let placed = false;
+            for (let p = 0; p < placedWords.length; p++) {
+                if (placed) break;
+                const pWord = placedWords[p];
+                for (let i = 0; i < currentWord.length; i++) {
+                    for (let j = 0; j < pWord.word.length; j++) {
+                        if (currentWord[i] === pWord.word[j]) {
+                            let row, col, dir;
+                            if (pWord.direction === 'horizontal') {
+                                row = pWord.row - i; col = pWord.col + j; dir = 'vertical';
+                            } else {
+                                row = pWord.row + j; col = pWord.col - i; dir = 'horizontal';
+                            }
+                            if (row >= 0 && col >= 0 && canPlaceWord(currentWord, row, col, dir)) {
+                                placeWordLogic(currentWordObj, row, col, dir);
+                                placed = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (placed) break;
+                }
+            }
+        }
+        placedWords.sort((a, b) => (a.row === b.row) ? a.col - b.col : a.row - b.row);
+        placedWords.forEach((pw, index) => pw.number = index + 1);
+    }
+
+    function runGeneration() {
+        let bestLayout = [];
+        let maxWords = 0;
+        const RETRIES = 50; 
+        for(let i=0; i<RETRIES; i++) {
+            currentWordsData.sort(() => Math.random() - 0.5);
+            generateCrossword();
+            if(placedWords.length > maxWords) {
+                maxWords = placedWords.length;
+                bestLayout = JSON.parse(JSON.stringify(placedWords));
+            }
+        }
+        placedWords = bestLayout;
+        initGrid(); 
+        placedWords.forEach(pw => {
+            for(let i=0; i<pw.word.length; i++) {
+                if(pw.direction === 'horizontal') grid[pw.row][pw.col+i] = pw.word[i];
+                else grid[pw.row+i][pw.col] = pw.word[i];
+            }
+        });
+        wordHintStatus = {}; 
+    }
+
+    function renderBoard() {
+        const container = document.getElementById('crossword-container');
+        container.innerHTML = '';
+        if(placedWords.length === 0) return;
+
+        let minR = GRID_SIZE, maxR = 0, minC = GRID_SIZE, maxC = 0;
+        placedWords.forEach(pw => {
+            minR = Math.min(minR, pw.row);
+            maxR = Math.max(maxR, pw.direction === 'vertical' ? pw.row + pw.word.length - 1 : pw.row);
+            minC = Math.min(minC, pw.col);
+            maxC = Math.max(maxC, pw.direction === 'horizontal' ? pw.col + pw.word.length - 1 : pw.col);
+        });
+
+        minR = Math.max(0, minR - 1); minC = Math.max(0, minC - 1);
+        maxR = Math.min(GRID_SIZE - 1, maxR + 1); maxC = Math.min(GRID_SIZE - 1, maxC + 1);
+        const rows = maxR - minR + 1;
+        const cols = maxC - minC + 1;
+
+        container.style.display = 'grid';
+        container.style.gridTemplateColumns = `repeat(${cols}, auto)`; 
+        container.style.gridTemplateRows = `repeat(${rows}, auto)`;
+        container.style.gap = '2px';
+
+        for (let r = minR; r <= maxR; r++) {
+            for (let c = minC; c <= maxC; c++) {
+                const wordsHereIndices = [];
+                let charHere = null;
+                let cellNumber = null;
+                placedWords.forEach((pw, idx) => {
+                    let isPart = false;
+                    let i = -1;
+                    if (pw.direction === 'horizontal' && r === pw.row && c >= pw.col && c < pw.col + pw.word.length) {
+                        isPart = true; i = c - pw.col;
+                    } else if (pw.direction === 'vertical' && c === pw.col && r >= pw.row && r < pw.row + pw.word.length) {
+                        isPart = true; i = r - pw.row;
+                    }
+                    if (isPart) {
+                        wordsHereIndices.push(idx);
+                        charHere = pw.word[i];
+                        if (i === 0) cellNumber = pw.number;
+                    }
+                });
+
+                if (wordsHereIndices.length > 0) {
+                    const cellDiv = document.createElement('input');
+                    cellDiv.className = 'grid-cell';
+                    cellDiv.maxLength = 1;
+                    cellDiv.dataset.answer = charHere;
+                    cellDiv.dataset.row = r;
+                    cellDiv.dataset.col = c;
+                    cellDiv.dataset.words = JSON.stringify(wordsHereIndices);
+                    
+                    cellDiv.onclick = (e) => handleCellClick(e, r, c, wordsHereIndices);
+                    cellDiv.oninput = (e) => handleInput(e, r, c);
+                    cellDiv.onkeydown = (e) => handleKeyDown(e, r, c);
+                    
+                    cellDiv.onfocus = (e) => {
+                        e.target.select();
+                        e.target.classList.remove('error'); 
+                        if (selectedWordIndex === null || !wordsHereIndices.includes(selectedWordIndex)) {
+                             selectWord(wordsHereIndices[0]);
+                        }
+                    };
+
+                    if (cellNumber) {
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'relative w-full h-full';
+                        const numSpan = document.createElement('span');
+                        numSpan.className = 'cell-number';
+                        numSpan.innerText = cellNumber;
+                        wrapper.appendChild(numSpan);
+                        wrapper.appendChild(cellDiv);
+                        container.appendChild(wrapper);
+                    } else {
+                        container.appendChild(cellDiv);
+                    }
+                } else {
+                    const block = document.createElement('div');
+                    block.className = 'grid-cell blocked';
+                    container.appendChild(block);
+                }
+            }
+        }
+        
+        setTimeout(autoFitGrid, 50);
+    }
+    
+    function autoFitGrid() {
+        const parent = document.getElementById('grid-wrapper-parent');
+        const grid = document.getElementById('crossword-container');
+        const zoomContainer = document.getElementById('zoom-container');
+        
+        if (!parent || !grid || !zoomContainer) return;
+        zoomContainer.style.transform = `scale(1)`;
+        
+        const parentRect = parent.getBoundingClientRect();
+        const gridRect = grid.getBoundingClientRect();
+        const padding = 40;
+        
+        const scaleX = (parentRect.width - padding) / gridRect.width;
+        const scaleY = (parentRect.height - padding) / gridRect.height;
+        let scale = Math.min(scaleX, scaleY);
+        if (scale > 1.2) scale = 1.2;
+        
+        currentScale = scale;
+        applyZoom();
+    }
+
+    function adjustZoom(delta) {
+        currentScale += delta;
+        if(currentScale < 0.3) currentScale = 0.3;
+        if(currentScale > 2.0) currentScale = 2.0;
+        applyZoom();
+    }
+
+    function resetZoom() {
+        autoFitGrid();
+    }
+
+    function applyZoom() {
+         const zoomContainer = document.getElementById('zoom-container');
+         zoomContainer.style.transform = `scale(${currentScale})`;
+    }
+
+    window.addEventListener('resize', () => {
+        clearTimeout(window.resizeTimer);
+        window.resizeTimer = setTimeout(autoFitGrid, 100);
+    });
+
+    function selectWord(index) {
+        selectedWordIndex = index;
+        const wordObj = placedWords[index];
+        
+        document.querySelectorAll('.grid-cell').forEach(el => el.classList.remove('word-active'));
+        document.querySelectorAll('.active-clue').forEach(el => el.classList.remove('active-clue'));
+        
+        const clueEl = document.getElementById(`clue-${wordObj.number}`);
+        if(clueEl) {
+            clueEl.classList.add('active-clue');
+            clueEl.scrollIntoView({behavior: "smooth", block: "nearest"});
+        }
+
+        document.querySelectorAll('input.grid-cell').forEach(input => {
+            const indices = JSON.parse(input.dataset.words || "[]");
+            if (indices.includes(index)) {
+                input.classList.add('word-active');
+            }
+        });
+
+        const status = wordHintStatus[index] || 0;
+        const hintBtn = document.getElementById('hint-btn');
+        // Check if button exists to avoid errors
+        if(hintBtn) {
+            if (status === 0) {
+                hintBtn.innerHTML = "<span class='text-xl'>💡</span> <span>Βοήθεια</span>";
+            } else if (status === 1) {
+                hintBtn.innerHTML = "<span class='text-xl'>🔤</span> <span>Γράμμα</span>";
+            } else {
+                hintBtn.innerHTML = "<span class='text-xl'>👍</span> <span>ΟΚ!</span>";
+            }
+        }
+    }
+
+    function handleCellClick(e, r, c, indices) {
+        e.target.select();
+        if (document.activeElement === e.target && indices.length > 1) {
+            const currentIndexInArray = indices.indexOf(selectedWordIndex);
+            const nextIndex = indices[(currentIndexInArray + 1) % indices.length];
+            selectWord(nextIndex);
+        } else {
+            if (indices.includes(selectedWordIndex)) selectWord(selectedWordIndex);
+            else selectWord(indices[0]);
+        }
+    }
+
+    function handleInput(e, r, c) {
+        const input = e.target;
+        let val = input.value.toUpperCase();
+        const accents = { 'Ά': 'Α', 'Έ': 'Ε', 'Ή': 'Η', 'Ί': 'Ι', 'Ό': 'Ο', 'Ύ': 'Υ', 'Ώ': 'Ω', 'Ϊ': 'Ι', 'Ϋ': 'Υ', 'ς': 'Σ' };
+        if (accents[val]) val = accents[val];
+        input.value = val;
+        input.classList.remove('error'); 
+
+        checkFilledStatus();
+
+        if (val && selectedWordIndex !== null) {
+            const wordObj = placedWords[selectedWordIndex];
+            let nextR = r, nextC = c;
+            if (wordObj.direction === 'horizontal') nextC++; else nextR++;
+            const nextInput = document.querySelector(`input[data-row="${nextR}"][data-col="${nextC}"]`);
+            if (nextInput) {
+                nextInput.focus();
+                nextInput.select();
+            }
+        }
+    }
+
+    function handleKeyDown(e, r, c) {
+        if (e.key === 'Backspace') {
+            const input = e.target;
+            if (input.value === '' && selectedWordIndex !== null) {
+                const wordObj = placedWords[selectedWordIndex];
+                let prevR = r, prevC = c;
+                if (wordObj.direction === 'horizontal') prevC--; else prevR--;
+                const prevInput = document.querySelector(`input[data-row="${prevR}"][data-col="${prevC}"]`);
+                if (prevInput) {
+                    prevInput.focus();
+                    prevInput.select();
+                }
+            }
+            setTimeout(checkFilledStatus, 10);
+        } else if (e.key.startsWith('Arrow')) {
+            e.preventDefault();
+            let nr = r, nc = c;
+            if(e.key === 'ArrowUp') nr--; if(e.key === 'ArrowDown') nr++;
+            if(e.key === 'ArrowLeft') nc--; if(e.key === 'ArrowRight') nc++;
+            const next = document.querySelector(`input[data-row="${nr}"][data-col="${nc}"]`);
+            if(next) {
+                next.focus();
+                next.select();
+            }
+        }
+    }
+
+    // FUNCTION TO CHECK IF A WORD IS FILLED
+    function checkFilledStatus() {
+        placedWords.forEach(pw => {
+            let isFull = true;
+            for(let i=0; i<pw.word.length; i++) {
+                let r, c;
+                if(pw.direction === 'horizontal') { r=pw.row; c=pw.col+i; }
+                else { r=pw.row+i; c=pw.col; }
+                const input = document.querySelector(`input[data-row="${r}"][data-col="${c}"]`);
+                if(!input || input.value.trim() === '') {
+                    isFull = false;
+                    break;
+                }
+            }
+            
+            const clueEl = document.getElementById(`clue-${pw.number}`);
+            if(clueEl && !clueEl.classList.contains('clue-done')) {
+                if (isFull) {
+                    clueEl.classList.add('clue-filled');
+                } else {
+                    clueEl.classList.remove('clue-filled');
+                }
+            }
+        });
+    }
+
+    function renderClues() {
+        const across = document.getElementById('clues-across');
+        const down = document.getElementById('clues-down');
+        across.innerHTML = ''; down.innerHTML = '';
+
+        placedWords.sort((a,b) => a.number - b.number).forEach((pw) => {
+            const realIndex = placedWords.indexOf(pw);
+            const div = document.createElement('div');
+            div.id = `clue-${pw.number}`;
+            div.className = 'clue-box flex items-center gap-3 border border-gray-100 mb-2';
+            div.innerHTML = `
+                <div class="font-black text-white bg-blue-500 rounded-lg w-8 h-8 flex shrink-0 items-center justify-center text-sm shadow">${pw.number}</div>
+                <div class="text-2xl clue-text flex-1">${pw.clue}</div>
+                <div class="text-green-600 font-bold text-xl hidden check-icon">✅</div>
+            `;
+            div.onclick = () => {
+                const firstCell = document.querySelector(`input[data-row="${pw.row}"][data-col="${pw.col}"]`);
+                if(firstCell) { firstCell.focus(); selectWord(realIndex); }
+            };
+            if (pw.direction === 'horizontal') across.appendChild(div);
+            else down.appendChild(div);
+        });
+    }
+
+    function updateStatsDisplay(score, percent) {
+        document.getElementById('score-grade').innerText = score;
+        const hearts = document.querySelectorAll('.heart');
+        hearts.forEach((h, i) => {
+            if (i < attemptsLeft) {
+                h.classList.remove('lost');
+            } else {
+                if(!h.classList.contains('lost')) {
+                     h.classList.add('lost', 'pulse');
+                     setTimeout(() => h.classList.remove('pulse'), 500);
+                }
+            }
+        });
+    }
+
+    function checkAnswers() {
+        if (isGameOver || attemptsLeft <= 0) return;
+
+        const inputs = document.querySelectorAll('input:not(.blocked)');
+        let correctCount = 0;
+        let totalCount = inputs.length;
+        let allCorrect = true;
+
+        inputs.forEach(input => {
+            const val = input.value.trim().toUpperCase();
+            const correctVal = input.dataset.answer;
+            if (val === correctVal) {
+                correctCount++;
+                input.classList.add('correct');
+                input.classList.remove('error');
+            } else {
+                allCorrect = false;
+                if (val !== '') {
+                    input.classList.add('error');
+                    input.classList.remove('correct');
+                }
+            }
+        });
+
+        // Mark completed words in sidebar
+        placedWords.forEach(pw => {
+            let isWordCorrect = true;
+            for(let i=0; i<pw.word.length; i++) {
+                let r, c;
+                if(pw.direction === 'horizontal') { r=pw.row; c=pw.col+i; }
+                else { r=pw.row+i; c=pw.col; }
+                const input = document.querySelector(`input[data-row="${r}"][data-col="${c}"]`);
+                if(!input || input.value.trim().toUpperCase() !== pw.word[i]) {
+                    isWordCorrect = false;
+                    break;
+                }
+            }
+            
+            if(isWordCorrect) {
+                const clueEl = document.getElementById(`clue-${pw.number}`);
+                if(clueEl) {
+                    clueEl.classList.remove('clue-filled');
+                    clueEl.classList.add('clue-done');
+                    clueEl.querySelector('.check-icon').classList.remove('hidden');
+                }
+            }
+        });
+
+        const percent = (correctCount / totalCount) * 100;
+        const grade = Math.round((percent / 10)); 
+        updateStatsDisplay(grade, percent);
+
+        if (allCorrect) {
+            finishGame(true, grade);
+        } else {
+            attemptsLeft--;
+            updateStatsDisplay(grade, percent);
+            if (attemptsLeft <= 0) {
+                finishGame(false, grade);
+                const btn = document.getElementById('check-btn');
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.innerText = "❌ ΤΕΛΟΣ";
+            }
+        }
+    }
+
+    function finishGame(isWin, grade) {
+        isGameOver = true;
+        const modal = document.getElementById('game-over-modal');
+        const title = document.getElementById('modal-title');
+        const msg = document.getElementById('modal-msg');
+        const icon = document.getElementById('modal-icon');
+        const scoreDisplay = document.getElementById('modal-score');
+
+        modal.classList.remove('hidden');
+        scoreDisplay.innerText = grade + "/10";
+
+        if (isWin) {
+            icon.innerText = "🏆";
+            title.innerText = "Μπράβο!";
+            title.className = "text-2xl font-black text-green-600 mb-2";
+            msg.innerText = "Τα κατάφερες τέλεια!";
+        } else {
+            icon.innerText = "😢";
+            title.innerText = "Τέλος Προσπαθειών";
+            title.className = "text-2xl font-black text-red-600 mb-2";
+            msg.innerText = "Τελείωσαν οι ζωές!";
+        }
+    }
+
+    async function callGemini(prompt) {
+        if (!apiKey) throw new Error("No API Key");
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const payload = { contents: [{ parts: [{ text: prompt }] }] };
+        const response = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+        const data = await response.json();
+        return data.candidates[0].content.parts[0].text;
+    }
+
+    async function getHint() {
+        if (selectedWordIndex === null) { alert("Επίλεξε λέξη πρώτα!"); return; }
+        
+        const wordObj = placedWords[selectedWordIndex];
+        const status = wordHintStatus[selectedWordIndex] || 0;
+        const hintTextEl = document.getElementById('hint-text');
+        const hintBar = document.getElementById('hint-bar');
+
+        if (status === 1) {
+             const firstLetter = wordObj.word[0];
+             hintTextEl.innerText = `Το πρώτο γράμμα είναι: ${firstLetter}`;
+             hintBar.classList.remove('hidden');
+             wordHintStatus[selectedWordIndex] = 2;
+             selectWord(selectedWordIndex); 
+             return;
+        }
+
+        try {
+            const prompt = `Δώσε μου μια βοήθεια για τη λέξη "${wordObj.word}" (Εικόνα: ${wordObj.clue}) για παιδί 6 ετών. Μέγιστο 8 λέξεις. Στα Ελληνικά.`;
+            const hint = await callGemini(prompt);
+            hintTextEl.innerText = hint.trim();
+        } catch(e) { 
+             hintTextEl.innerText = wordObj.desc || `Είναι λέξη με ${wordObj.word.length} γράμματα! (${wordObj.clue})`;
+        } 
+        
+        hintBar.classList.remove('hidden');
+        wordHintStatus[selectedWordIndex] = 1;
+        selectWord(selectedWordIndex);
+    }
+
+    function closeHint() {
+        document.getElementById('hint-bar').classList.add('hidden');
+    }
+
+    function downloadGame() {
+        const htmlContent = document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], {type: 'text/html'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'crossword_game.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    runGeneration();
+    renderBoard();
+    renderClues();
+
+</script>
+
+</body></html>
